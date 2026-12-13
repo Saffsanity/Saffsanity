@@ -17,7 +17,7 @@ Senior Software Engineer in New York, NY. By day I build the cloud infrastructur
 
 - Swift on macOS and iOS: ScreenCaptureKit capture, hardware HEVC encoding, TLS-paired local and remote transport, iPhone Duo layouts.
 - Launched as the #1 Mac Streaming app on the App Store and #2 on Hacker News.
-- 4.87 stars on the App Store (296 reviews), 914K channel views (19K likes), 46K+ iOS users and 58K+ Mac downloads.
+- 4.87 stars on the App Store (303 reviews), 917K channel views (19K likes), 46K+ iOS users and 59K+ Mac downloads.
 - Community contributors have submitted Android, Windows, Linux and visionOS clients. Every pull request runs CI and mutation-tested checks; releases are tag-triggered, with TestFlight and App Store uploads from the command line.
 - Built end to end with Claude Code: custom skills, workflows, MCP servers and artifacts for development, marketing, video and design. AI for iteration and prototyping, every architecture and product decision my own.
 
