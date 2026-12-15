@@ -1,0 +1,11 @@
+--- history/NoahSafferResume_2026-12-14.tex	2026-12-14 14:13:53
++++ NoahSafferResume.tex	2026-12-15 04:56:05
+@@ -152,7 +152,7 @@
+ \begin{tightitemize}
+ \item Designed and shipped a free, open-source (Apache 2.0) app that streams any window from a Mac to iPhone and iPad, with touch, trackpad, keyboard and Apple Pencil input and iPhone Duo layouts: Swift on macOS and iOS, ScreenCaptureKit capture, hardware HEVC encoding, TLS-paired local and remote transport, no servers and no accounts
+ \item Launch: \#1 Mac Streaming app on the App Store and \#2 on Hacker News
+-\item 4.87 stars on the App Store (305 reviews), 920K channel views (19K likes), 47K+ iOS users and 60K+ Mac downloads
++\item 4.9 stars on the App Store (305 reviews), 920K channel views (19K likes), 47K+ iOS users and 60K+ Mac downloads
+ \item 5,400+ GitHub stars and 56 community contributors submitting new features, ideas, bug fixes; Android, Windows, Linux and visionOS clients. CI and mutation-tested checks on every pull request, tag-triggered releases, TestFlight and App Store uploads from the command line
+ \item Built end to end utilizing Claude Code, from the first encoder latency harness to video production and App Store review
+ \end{tightitemize}

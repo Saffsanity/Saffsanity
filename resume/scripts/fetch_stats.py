@@ -208,7 +208,8 @@ def display(s):
         "stars": f"{floor_to(s['stars'], 100):,}+",
         "contributors": str(s["contributors"]),
         "mac_downloads": f"{s['mac_downloads'] // 1000}K+",
-        "rating": f"{floor_sig(s['rating']):.2f} stars",
+        # 2 significant figures, rounded to nearest (4.87 -> 4.9), per user 2026-12-15.
+        "rating": f"{round(s['rating'], 1):.1f} stars",
         "reviews": (f"{s['reviews']} reviews" if s["reviews"] < 1000
                     else f"{int(floor_sig(s['reviews'])):,}+ reviews"),
         "youtube_views": f"{s['youtube_views'] // 1000}K",
