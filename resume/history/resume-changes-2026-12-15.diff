@@ -1,0 +1,18 @@
+--- history/NoahSafferResume_2026-12-15.tex	2026-12-15 04:56:05
++++ NoahSafferResume.tex	2026-12-15 04:56:48
+@@ -4,8 +4,15 @@
+ 
+ \documentclass[letterpaper]{deedy-resume} % Use US Letter paper, change to a4paper for A4
+ 
++% Last updated date in the bottom-right whitespace. Update the date whenever the resume changes.
++\renewcommand{\lastupdated}[1]{\begin{textblock}{30}(64.2,122.2)\raggedleft
++\color{date}\fontspec[Path = fonts/raleway/]{Raleway-Medium}\fontsize{8pt}{10pt}\selectfont Last updated #1
++\end{textblock}}
++
+ \begin{document}
+ 
++\lastupdated{December 15, 2026}
++
+ %----------------------------------------------------------------------------------------
+ %	TITLE SECTION
+ %----------------------------------------------------------------------------------------
