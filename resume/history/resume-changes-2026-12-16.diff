@@ -1,0 +1,24 @@
+# 2026-12-17 scheduled run (14:01)
+# raw: stars 5523, contributors 59, mac_downloads 62271, rating 4.8786, reviews 313, youtube_views 927997, youtube_likes 19660, ios_users 48266 (through 2026-12-16)
+--- history/NoahSafferResume_2026-12-16.tex	2026-12-16 14:13:20
++++ NoahSafferResume.tex	2026-12-17 14:02:12
+@@ -11,7 +11,7 @@
+ 
+ \begin{document}
+ 
+-\lastupdated{December 16, 2026}
++\lastupdated{December 17, 2026}
+ 
+ %----------------------------------------------------------------------------------------
+ %	TITLE SECTION
+@@ -159,8 +159,8 @@
+ \begin{tightitemize}
+ \item Designed and shipped a free, open-source (Apache 2.0) app that streams any window from a Mac to iPhone and iPad, with touch, trackpad, keyboard and Apple Pencil input and iPhone Duo layouts: Swift on macOS and iOS, ScreenCaptureKit capture, hardware HEVC encoding, TLS-paired local and remote transport, no servers and no accounts
+ \item Launch: \#1 Mac Streaming app on the App Store and \#2 on Hacker News
+-\item 4.9 stars on the App Store (311 reviews), 925K channel views (19K likes), 47K+ iOS users and 61K+ Mac downloads
+-\item 5,500+ GitHub stars and 58 community contributors submitting new features, ideas, bug fixes; Android, Windows, Linux and visionOS clients. CI and mutation-tested checks on every pull request, tag-triggered releases, TestFlight and App Store uploads from the command line
++\item 4.9 stars on the App Store (313 reviews), 927K channel views (19K likes), 48K+ iOS users and 62K+ Mac downloads
++\item 5,500+ GitHub stars and 59 community contributors submitting new features, ideas, bug fixes; Android, Windows, Linux and visionOS clients. CI and mutation-tested checks on every pull request, tag-triggered releases, TestFlight and App Store uploads from the command line
+ \item Built end to end utilizing Claude Code, from the first encoder latency harness to video production and App Store review
+ \end{tightitemize}
+ \vspace{\topsep}
