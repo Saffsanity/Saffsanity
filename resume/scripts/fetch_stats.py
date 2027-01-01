@@ -16,7 +16,9 @@ import math
 import os
 import subprocess
 import sys
+import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asc_jwt import make_token  # noqa: E402
@@ -30,7 +32,7 @@ LAUNCH_DATE = dt.date(2026, 10, 9)  # first day with App Store sales
 
 
 def curl(url, headers=None, binary=False, compressed=False):
-    cmd = ["curl", "-s", "--max-time", "60", "-w", "\n%{http_code}", url]
+    cmd = ["curl", "-s", "--max-time", "20", "--retry", "3", "-w", "\n%{http_code}", url]
     for k, v in (headers or {}).items():
         cmd[1:1] = ["-H", f"{k}: {v}"]
     if compressed:  # some storefronts send gzip whether or not it was asked for
@@ -98,20 +100,24 @@ def itunes_rating(token):
     Each storefront only reports its own ratings, so the count is the sum and the
     average is weighted by each storefront's count.
     """
-    total = weighted = 0
-    for c in storefronts(token):
+    def lookup(c):
         url = f"https://itunes.apple.com/lookup?id={APP_STORE_APP_ID}&country={c.lower()}"
-        for _ in range(3):
+        for attempt in range(3):
             code, body = curl(url, compressed=True)
             if code == 200:
                 break
+            time.sleep(2 * (attempt + 1))
         if code != 200:
             raise RuntimeError(f"iTunes lookup {c}: HTTP {code}")
         results = json.loads(body)["results"]
         n = results[0].get("userRatingCount", 0) if results else 0
-        if n:
-            total += n
-            weighted += n * results[0]["averageUserRating"]
+        return n, n * results[0]["averageUserRating"] if n else 0
+
+    # A few at a time: quick, without hammering the API. Any failure raises.
+    with ThreadPoolExecutor(6) as pool:
+        found = list(pool.map(lookup, storefronts(token)))
+    total = sum(n for n, _ in found)
+    weighted = sum(w for _, w in found)
     return {"rating": weighted / total, "reviews": total}
 
 
@@ -229,12 +235,15 @@ def main():
         yt_key = f.read().strip()
 
     stats = {"fetched_at": dt.datetime.now().isoformat(timespec="seconds")}
-    stats.update(github_stats())
     token = make_token(os.path.join(resume_dir, cfg["asc_key_file"]),
                        cfg["asc_key_id"], cfg["asc_issuer_id"])
-    stats.update(itunes_rating(token))
-    stats.update(youtube_views(yt_key))
-    stats.update(asc_ios_users(cfg, resume_dir))
+    # The sources don't depend on each other, so fetch them at the same time.
+    with ThreadPoolExecutor(4) as pool:
+        jobs = [pool.submit(github_stats), pool.submit(itunes_rating, token),
+                pool.submit(youtube_views, yt_key),
+                pool.submit(asc_ios_users, cfg, resume_dir)]
+        for job in jobs:
+            stats.update(job.result())
     print(json.dumps({"raw": stats, "display": display(stats)}, indent=2))
 
 
